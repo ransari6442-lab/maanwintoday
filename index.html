@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Welcome to Maanwin</title>
+
+    <!-- STEP 1: Google tag (gtag.js) - Replace AW-XXXXXXXXXX with your actual Conversion ID -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'AW-XXXXXXXXXX');
+
+      // Google Ads Outbound Link Conversion Tracking Function
+      function gtag_report_conversion(url) {
+        var callback = function () {
+          if (typeof(url) != 'undefined') {
+            window.location = url;
+          }
+        };
+        gtag('event', 'conversion', {
+            // STEP 2: Replace AW-XXXXXXXXXX/YYYYYYYYYYYY with your Conversion ID and Label
+            'send_to': 'AW-XXXXXXXXXX/YYYYYYYYYYYY',
+            'event_callback': callback
+        });
+        // Fallback redirect in case callback takes longer than 500ms
+        setTimeout(function() {
+          if (typeof(url) != 'undefined') {
+            window.location = url;
+          }
+        }, 500);
+        return false;
+      }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #2b2308 0%, #0d0b04 70%, #050505 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            overflow-x: hidden;
+        }
+
+        .mobile-wrapper {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 16px 20px;
+        }
+
+        /* Top Navigation Bar */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(15, 13, 8, 0.85);
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-top: 6px;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .brand-logo img {
+            height: 38px;
+            width: 38px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .brand-text {
+            font-size: 18px;
+            font-weight: 800;
+            background: linear-gradient(180deg, #ffe666 0%, #f5b800 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-login {
+            background: transparent;
+            color: #ffd700;
+            border: 1.5px solid #ffd700;
+            padding: 7px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-login:active {
+            transform: scale(0.96);
+            background: rgba(255, 215, 0, 0.1);
+        }
+
+        .btn-nav-register {
+            background: linear-gradient(180deg, #ffdf33 0%, #f5b800 100%);
+            color: #111111;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 0 12px rgba(255, 215, 0, 0.35);
+            transition: all 0.2s ease;
+        }
+
+        .btn-nav-register:active {
+            transform: scale(0.96);
+        }
+
+        /* Main Hero Section */
+        .hero-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin: auto 0;
+            padding: 24px 0;
+        }
+
+        .center-banner {
+            width: 190px;
+            height: 82px;
+            border-radius: 40px;
+            overflow: hidden;
+            margin-bottom: 28px;
+            box-shadow: 0 0 28px rgba(255, 196, 0, 0.45);
+            border: 2px solid rgba(255, 215, 0, 0.4);
+            background: #1a1608;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .center-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .main-heading {
+            font-size: 30px;
+            font-weight: 800;
+            color: #ffd700;
+            letter-spacing: 0.5px;
+            margin-bottom: 14px;
+            text-shadow: 0 2px 10px rgba(255, 215, 0, 0.25);
+        }
+
+        .sub-heading {
+            font-size: 15px;
+            line-height: 1.5;
+            color: #f3d97c;
+            max-width: 340px;
+            margin-bottom: 36px;
+            font-weight: 500;
+        }
+
+        /* Primary Register CTA Button */
+        .btn-main-register {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 220px;
+            height: 54px;
+            background: linear-gradient(180deg, #b8d968 0%, #8fb846 100%);
+            color: #162208;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 10px;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(163, 204, 71, 0.3);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-main-register:hover {
+            box-shadow: 0 8px 25px rgba(163, 204, 71, 0.45);
+        }
+
+        .btn-main-register:active {
+            transform: scale(0.97);
+        }
+
+        /* Footer for Google Ads Policy Compliance */
+        .footer {
+            text-align: center;
+            padding: 14px 0 6px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        .footer-links {
+            margin-bottom: 6px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 215, 0, 0.7);
+            text-decoration: none;
+            margin: 0 8px;
+            cursor: pointer;
+        }
+
+        /* Modal for Privacy Policy & Terms */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-box {
+            background: #17140b;
+            border: 1px solid #ffd700;
+            border-radius: 12px;
+            max-width: 400px;
+            width: 100%;
+            padding: 20px;
+            color: #e5e5e5;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .modal-box h3 {
+            color: #ffd700;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .modal-close {
+            margin-top: 14px;
+            background: #ffd700;
+            color: #000;
+            border: none;
+            padding: 7px 16px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-wrapper">
+        <!-- Top Header -->
+        <header class="navbar">
+            <a href="https://maanwin777.com/register?inviteCode=NYAM8SN&from=web" onclick="return gtag_report_conversion('https://maanwin777.com/register?inviteCode=NYAM8SN&from=web');" class="brand-logo">
+                <img src="https://i.ibb.co/LdvLzjpp/014328374-297437-file-20261119134328348.webp" alt="MAanwin Logo">
+                <span class="brand-text">MAanwin</span>
+            </a>
+            <div class="nav-actions">
+                <!-- Conversion Button 1: Top Login -->
+                <a href="https://maanwin777.com/register?inviteCode=NYAM8SN&from=web" onclick="return gtag_report_conversion('https://maanwin777.com/register?inviteCode=NYAM8SN&from=web');" class="btn-login" id="navLoginBtn">Login</a>
+                <!-- Conversion Button 2: Top Register -->
+                <a href="https://maanwin777.com/register?inviteCode=NYAM8SN&from=web" onclick="return gtag_report_conversion('https://maanwin777.com/register?inviteCode=NYAM8SN&from=web');" class="btn-nav-register" id="navRegisterBtn">Register</a>
+            </div>
+        </header>
+
+        <!-- Center Content -->
+        <main class="hero-section">
+            <div class="center-banner">
+                <img src="https://i.ibb.co/r2kbFDG3/images.jpg" alt="MAanwin">
+            </div>
+
+            <h1 class="main-heading">WELCOME to MAanwin</h1>
+            <p class="sub-heading">Create your account to access exclusive member features and benefits.</p>
+
+            <!-- Conversion Button 3: Main Register CTA -->
+            <a href="https://maanwin777.com/register?inviteCode=NYAM8SN&from=web" onclick="return gtag_report_conversion('https://maanwin777.com/register?inviteCode=NYAM8SN&from=web');" class="btn-main-register" id="mainRegisterBtn">Register now</a>
+        </main>
+
+        <!-- Policy Compliant Footer -->
+        <footer class="footer">
+            <div class="footer-links">
+                <a onclick="openModal('privacy')">Privacy Policy</a> | 
+                <a onclick="openModal('terms')">Terms of Service</a>
+            </div>
+            <p>&copy; 2026 MAanwin. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Policy Modal -->
+    <div class="modal-overlay" id="policyModal">
+        <div class="modal-box">
+            <h3 id="modalTitle">Privacy Policy</h3>
+            <p id="modalContent"></p>
+            <button class="modal-close" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        function openModal(type) {
+            const modal = document.getElementById('policyModal');
+            const title = document.getElementById('modalTitle');
+            const content = document.getElementById('modalContent');
+
+            if (type === 'privacy') {
+                title.innerText = 'Privacy Policy';
+                content.innerText = 'We value your privacy. Any information provided during registration is used strictly to manage your member account and provide access to platform features. We do not sell or share your personal data with unauthorized third parties.';
+            } else {
+                title.innerText = 'Terms of Service';
+                content.innerText = 'By registering on MAanwin, you agree to abide by our community guidelines and platform rules. Users must be 18 years or older to create an account.';
+            }
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('policyModal').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
